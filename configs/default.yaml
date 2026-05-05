@@ -1,0 +1,78 @@
+# GATI — default experiment configuration
+# Single source of truth per contract Part 5.2.
+# Every run must log this file to wandb at start so results are reproducible.
+
+# Reproducibility
+seed: 42
+
+# SUMO and demand
+sumo:
+  net_file:        nets/bangalore/bangalore.net.xml      # Map A (training)
+  route_file:      nets/bangalore/bangalore_morning_peak.rou.xml
+  sumocfg_file:    null
+  use_libsumo:     true       # 8x speedup; flip to false for paper videos
+  use_gui:         false
+  lateral_resolution: 0.8    # sublane model — enables Indian gap-filling behaviour
+  sumo_seed:       42         # vary across the 5-seed protocol
+
+# Episode structure
+episode:
+  num_seconds:     5400       # 90 min simulated time
+  begin_time:      0
+  warmup_steps:    600        # 10 min pre-RL warmup (no agent decisions)
+
+# Signal control timing
+signal:
+  delta_time:      5          # seconds between agent decisions
+  yellow_time:     3
+  min_green:       10
+  max_green:       60
+
+# Agent
+agent:
+  mode:            single_agent   # multi_agent reserved for future work
+  ts_ids:          null           # null = all traffic lights
+
+# Observation and reward
+observation:
+  observation_class: IndianContextObservation
+  include_neighbor_state: false
+
+reward:
+  reward_class: WeightedCompositeReward
+  weights:
+    alpha: 1.0    # network pressure (primary objective)
+    beta:  0.3    # max queue (tail-risk regularizer)
+    gamma: 5.0    # emergency vehicle delay (ablation in W3: 0, 3, 5)
+    delta: 0.1    # throughput (prevents gating behaviour)
+  pressure_formulation: emvlight   # {emvlight, presslight}
+  emergency_vehicle_types: [emergency]
+
+# PPO (Stable-Baselines3 defaults + ent_coef bump)
+ppo:
+  learning_rate:   0.0003
+  n_steps:         2048
+  batch_size:      64
+  n_epochs:        10
+  ppo_gamma:       0.99       # RL discount — NOT the reward gamma weight above
+  gae_lambda:      0.95
+  clip_range:      0.2
+  ent_coef:        0.01       # slight entropy bonus for stable convergence on discrete actions
+  vf_coef:         0.5
+  max_grad_norm:   0.5
+  total_timesteps: 500000     # debug scale; production runs are 2M-10M
+
+# Logging
+logging:
+  level:           INFO
+  log_every:       10
+  out_csv_name:    results/run.csv
+  wandb_project:   gati-traffic-rl
+  wandb_run_name:  default
+  tensorboard:     true
+
+# Generalization evaluation (Week 4)
+# Train on net_file above; zero-shot eval on map_b_*
+eval:
+  map_b_net_file:   nets/lucknow/lucknow.net.xml
+  map_b_route_file: nets/lucknow/lucknow_morning_peak.rou.xml

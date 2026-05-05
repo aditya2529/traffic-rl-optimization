@@ -1,0 +1,23 @@
+# ============================================================
+# GATI - Lucknow scenario config (Map B — generalisation)
+# ============================================================
+# Overrides for configs/default.yaml specific to the Lucknow
+# network. Use for zero-shot generalisation evaluation only —
+# the PPO agent is never *trained* on this map.
+#
+#     python eval/run_agent.py --config configs/ppo_lucknow.yaml \
+#         --checkpoint results/ppo_bangalore_seed42/best_model.zip
+#
+# Map B: Lucknow. 3 signalised junctions.
+# Source: OSM network from team prototype (Aditya / Prateek).
+# Delivered by: Aditya / Prateek (env team, Week 2).
+# ============================================================
+
+sumo:
+  net_file:      nets/lucknow/lucknow.net.xml
+  route_file:    nets/lucknow/lucknow_morning_peak.rou.xml
+  sumocfg_file:  nets/lucknow/lucknow.sumocfg
+
+logging:
+  wandb_run_name: eval_lucknow_generalisation
+  out_csv_name:   results/eval_lucknow_generalisation.csv

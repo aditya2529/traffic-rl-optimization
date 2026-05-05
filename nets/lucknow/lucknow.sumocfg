@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    lucknow.sumocfg
+
+    SUMO configuration for the Lucknow generalisation network (Map B).
+    3 signalised junctions. Source: OpenStreetMap (existing prototype).
+
+    Intended use: zero-shot generalisation evaluation after training on
+    Bangalore (Map A). The agent is never trained on this map.
+    See configs/ppo_lucknow.yaml for the evaluation config.
+
+    To smoke-test locally:
+        sumo -c nets/lucknow/lucknow.sumocfg --no-step-log --duration-log.disable
+-->
+
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="lucknow.net.xml"/>
+        <route-files value="lucknow_morning_peak.rou.xml"/>
+    </input>
+
+    <time>
+        <begin value="0"/>
+        <end value="5400"/>
+    </time>
+
+    <processing>
+        <lateral-resolution value="0.8"/>
+        <time-to-teleport value="600"/>
+        <ignore-route-errors value="true"/>
+    </processing>
+
+    <report>
+        <verbose value="false"/>
+        <no-step-log value="true"/>
+    </report>
+
+</configuration>

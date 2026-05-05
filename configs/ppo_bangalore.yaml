@@ -1,0 +1,21 @@
+# ============================================================
+# GATI - Bangalore scenario config (Map A — training)
+# ============================================================
+# Overrides for configs/default.yaml specific to the Bangalore
+# network. Load this on top of default.yaml:
+#
+#     python scripts/train.py --config configs/ppo_bangalore.yaml
+#
+# Map A: Bangalore, Indiranagar / MG Road area.
+# 46 signalised junctions. OSM source via OSMnx.
+# Delivered by: Aditya / Prateek (env team, Week 2).
+# ============================================================
+
+sumo:
+  net_file:      nets/bangalore/bangalore.net.xml
+  route_file:    nets/bangalore/bangalore_morning_peak.rou.xml
+  sumocfg_file:  nets/bangalore/bangalore.sumocfg
+
+logging:
+  wandb_run_name: ppo_bangalore_seed{seed}
+  out_csv_name:   results/ppo_bangalore_seed{seed}.csv

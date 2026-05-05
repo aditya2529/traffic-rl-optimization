@@ -1,0 +1,20 @@
+# Raw OSM downloads (intermediate build artifact — generate with scripts/generate_routes.py)
+*.osm
+
+# SUMO outputs
+results/
+outputs/
+*.tripinfo.xml
+*.summary.xml
+*.sumocfg.bak
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+.DS_Store

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    bangalore.sumocfg
+
+    SUMO configuration for the Bangalore training network (Map A).
+    46 signalised junctions, Indiranagar / MG Road area.
+    Source: OpenStreetMap via OSMnx, converted with netconvert.
+
+    Intended use: PPO training (Map A in the generalization experiment).
+    See configs/ppo_bangalore.yaml for the full experiment config.
+
+    To smoke-test locally:
+        sumo -c nets/bangalore/bangalore.sumocfg --no-step-log --duration-log.disable
+-->
+
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="bangalore.net.xml"/>
+        <route-files value="bangalore_morning_peak.rou.xml"/>
+    </input>
+
+    <time>
+        <begin value="0"/>
+        <end value="5400"/>
+    </time>
+
+    <processing>
+        <!-- Sublane resolution enables lateral movement within lanes.      -->
+        <!-- Required for realistic motorcycle / auto-rickshaw behaviour    -->
+        <!-- in heterogeneous Indian traffic (contract Part 3.3).           -->
+        <lateral-resolution value="0.8"/>
+
+        <!-- Allow vehicles to wait longer before teleporting. Heavy        -->
+        <!-- congestion is realistic; premature teleport distorts metrics.  -->
+        <time-to-teleport value="600"/>
+
+        <!-- Suppress route errors so missing connections don't abort the   -->
+        <!-- run. OSM-derived networks can have minor connectivity gaps.    -->
+        <ignore-route-errors value="true"/>
+    </processing>
+
+    <report>
+        <verbose value="false"/>
+        <no-step-log value="true"/>
+    </report>
+
+</configuration>
